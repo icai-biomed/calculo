@@ -674,15 +674,27 @@ El volumen del cono se puede obtener con el Principio de Cavalieri. En cambio, c
 Su  proyección en elplano $XY$ es el disco $D: x^2+y^2\le R^2$, que es simple (y muy sencillo) en polares: 
 $$0\le\theta\le 2\pi,\quad 0\le r\le R$$
 Además el borde inferior del cono es $z = \frac{h}{R}\sqrt{x^2+y^2} =  \frac{h}{R}r = g_1(r)$, mientras que el borde superior (la tapa del cono) es simplemente $z = h = g_2(r)$. Así
-$$\begin{aligned}
-V &= \int_{\theta = 0}^{\theta = 2\pi}\int_{r = 0}^{r = R}\int_{z = \frac{h}{R}r}^{z = h} 
+$$\scriptsize
+V = \int_{\theta = 0}^{\theta = 2\pi}\int_{r = 0}^{r = R}\int_{z = \frac{h}{R}r}^{z = h} 
 r\, dz\, dr\, d\theta = 
-\int_{\theta = 0}^{\theta = 2\pi}\int_{r = 0}^{r = R} \left(h - \frac{h}{R}r\right) r\, dr\, d\theta\\
-&= 2\pi\cdot\frac{R^2h}{6} = \dfrac{1}{3}\pi R^2 h
-\end{aligned}$$
+\int_{\theta = 0}^{\theta = 2\pi}\int_{r = 0}^{r = R} \left(h - \frac{h}{R}r\right) r\, dr\, d\theta
+= \dfrac{1}{3}\pi R^2 h
+$$
 como ya sabíamos.
 
 \normalsize
+
+:::
+
+::: {.callout-tip  appearance="minimal"}
+
+\small
+
+\textbf{\textcolor{blue}{Ejercicio 23A08.}} Siendo $T(x, y, z) = z$  la temperatura en cada punto, calcular la temperatura media del cuerpo sólido
+$$\small
+A = \left\{ (x, y, z) \in \mathbb{R}^3 \,:\, z \le 2 - (x^2 + y^2),\, z \ge \sqrt{x^2 + y^2} \right\},
+$$
+
 
 :::
 
@@ -694,16 +706,23 @@ como ya sabíamos.
 
 \small
 
-Las **coordenadas esféricas** $(\rho,\varphi,\theta)$ localizan un punto del espacio mediante su distancia al origen $\rho$, el ángulo $\varphi$ con el semieje $Z$ positivo ($0\le\varphi\le\pi$) y el ángulo $\theta$ de siempre en el plano $XY$ ($0\le\theta < 2\pi$):
-$$x = \rho\sin\varphi\cos\theta, \qquad y = \rho\sin\varphi\sin\theta, \qquad z = \rho\cos\varphi$$
-El elemento de volumen es ahora
-$$dxdydz = \rho^2\sin\varphi\; d\rho\, d\varphi\, d\theta$$
-y, de nuevo, si $\Omega^*$ es $\Omega$ expresada en $(\rho,\varphi,\theta)$:
-$$\begin{aligned}
-\iiint_\Omega f(x,y,z)\, dxdydz = \iiint_{\Omega^*}\; &f(\rho\sin\varphi\cos\theta,\, \rho\sin\varphi\sin\theta,\, \rho\cos\varphi)\\
-&\times\, \rho^2\sin\varphi\, d\rho\, d\varphi\, d\theta
-\end{aligned}$$
-No vemos aquí de dónde salen estos factores ($r$, o $\rho^2\sin\varphi$): no son más que las versiones polar/esférica de "el área o volumen de una caja pequeña", igual que $dxdy$ o $dxdydz$ lo son en cartesianas.
+A diferencia de las cilíndricas, las **coordenadas esféricas** son un sistema puramente espacial. En estas coordenadas se utilizan los valores $\rho, \varphi, \theta$ donde:  
+$\rho$ es la distancia al origen, es decir $\rho^2 = x^2 + y^2 + x^2$.  
+$\varphi$ es el ángulo que $(x, y, z)$ hace con con el semieje $Z$ positivo ($0\le\varphi\le\pi$) 
+$\theta$ es el ángulo que ya conocemos en el plano $XY$, el que hace $(x, y)$ con el semieje $X$ positivo  ($0\le\theta < 2\pi$). Esta [\textcolor{blue}{construcción GeoGebra}](https://www.geogebra.org/classic/jp9nnf8j) ayuda a visualizar el significado de esas variables (y del elemento de volumen). 
+
+Las ecuaciones de este cambio de coordenadas son:
+$$
+x = (\rho\sin\varphi)\cos\theta, \qquad 
+y = (\rho\sin\varphi)\sin\theta, \qquad 
+z = \rho\cos\varphi
+$$
+donde hemos destacado la conexión entre cilíndricas y esféricas a través de $r = \rho\sin\varphi$, que hace más fácil recordar la estructura de este cambio de variables. 
+
+La construcción de las coordenadas esféricas se ilustra en la figura de la siguiente página.  
+
+Las regiones que más fáciles resultan de expresar en coordenadas esféricas son aquellas cuyas fronteras están formadas por conos ($\varphi$ constante), esferas ($\rho$ constante) y semiplanos verticales que contienen al eje $Z$ ($\theta$ constante). En esta  [\textcolor{blue}{construcción GeoGebra}](https://www.geogebra.org/classic/jp9nnf8j) o en [\textcolor{blue}{esta otra}](https://www.geogebra.org/classic/pnhyhwhc) puedes ver ejemplos de ese tipo de regiones (simples en esféricas).
+
 
 \normalsize
 
@@ -711,14 +730,123 @@ No vemos aquí de dónde salen estos factores ($r$, o $\rho^2\sin\varphi$): no s
 
 ---
 
+\begin{center}
+\begin{tikzpicture}[
+    scale=1.25,
+    % Standard 3D isometric-style projection (x down-left, y right, z up)
+    x={(-0.55cm,-0.45cm)},
+    y={(1.0cm,0.0cm)},
+    z={(0.0cm,1.0cm)},
+    axis/.style={-{Stealth[length=2.2mm, width=1.4mm]}, thick, black!80},
+    vec/.style={-{Stealth[length=2.2mm, width=1.4mm]}, very thick, blue!55!black},
+    proj/.style={dashed, gray!75, semithick},
+    subplane/.style={fill=blue!6, draw=none},
+    ang/.style={-{Stealth[length=1.6mm, width=1.1mm]}, thick, red!80!black},
+    lbl/.style={font=\small},
+    dimlbl/.style={font=\footnotesize}
+]
+
+    % Spherical coordinates of P: (rho, theta, phi) with phi in [-pi/2, pi/2] from XY-plane
+    \def\rhoVal{3.2}
+    \def\thVal{42}   % azimuthal angle in XY plane from +x (degrees)
+    \def\phiVal{46}  % elevation angle upward from XY plane (degrees)
+
+    % Precompute Cartesian coordinates under elevation convention
+    \pgfmathsetmacro{\rXY}{\rhoVal * cos(\phiVal)}
+    \pgfmathsetmacro{\px}{\rXY * cos(\thVal)}
+    \pgfmathsetmacro{\py}{\rXY * sin(\thVal)}
+    \pgfmathsetmacro{\pz}{\rhoVal * sin(\phiVal)}
+
+    % Key 3D points
+    \coordinate (O)  at (0, 0, 0);
+    \coordinate (P)  at (\px, \py, \pz);
+    \coordinate (Pp) at (\px, \py, 0);
+    \coordinate (Px) at (\px, 0, 0);
+    \coordinate (Py) at (0, \py, 0);
+    \coordinate (Pz) at (0, 0, \pz);
+
+    % 1. Subtle vertical meridian plane (O - Pp - P - Pz)
+    \fill[subplane] (O) -- (Pp) -- (P) -- (Pz) -- cycle;
+
+    % 2. Coordinate axes
+    \draw[axis] (0,0,0) -- (3.1,0,0) node[below left, lbl] {$x$};
+    \draw[axis] (0,0,0) -- (0,3.2,0) node[right, lbl] {$y$};
+    \draw[axis] (0,0,0) -- (0,0,3.2) node[above, lbl] {$z$};
+
+    % 3. Projection dashed lines in XY plane and vertical drop
+    \draw[proj] (Px) -- (Pp) -- (Py);
+    \draw[proj] (O) -- (Pp);
+    \draw[proj] (P) -- (Pp);
+    \draw[proj] (P) -- (Pz);
+
+    % 4. Auxiliary polar radius r = rho cos(phi) on XY plane
+    \node[dimlbl, black!65, sloped, below=1pt] at ($(O)!0.58!(Pp)$) {$r = \rho\cos\varphi$};
+
+    % 5. Position vector OP = rho
+    \draw[vec] (O) -- (P) node[pos=0.58, above left=1pt, blue!55!black, lbl] {$\rho$};
+
+    % 6. Angle arcs: theta (in XY plane) and phi (upward from OP' to OP)
+    % Azimuthal angle theta from +x axis to OP'
+    \draw[ang] (0.95, 0, 0)
+        plot[domain=0:\thVal, samples=25] ({0.95*cos(\x)}, {0.95*sin(\x)}, 0);
+    \node[red!80!black, dimlbl] at ({1*cos(\thVal/2)}, {1*sin(\thVal/2)}, 0) {$\theta$};
+
+    % Elevation angle phi upward from OP' (in XY plane) to OP
+    \draw[ang] ({1.05*cos(\thVal)}, {1.05*sin(\thVal)}, 0)
+        plot[domain=0:\phiVal, samples=25]
+        ({1.05*cos(\x)*cos(\thVal)}, {1.05*cos(\x)*sin(\thVal)}, {1.05*sin(\x)});
+    \node[red!80!black, dimlbl] at
+        ({1.35*cos(\phiVal/2)*cos(\thVal)}, {1.35*cos(\phiVal/2)*sin(\thVal)}, {1.35*sin(\phiVal/2)}) {$\varphi$};
+
+    % 7. Points and coordinate labels
+    \fill[black] (O) circle (1.4pt) node[above left=1pt, lbl] {$O$};
+    \fill[blue!55!black] (P) circle (1.8pt) node[above right=1pt, lbl] {$P = (x, y, z)$};
+    \fill[black!80] (Pp) circle (1.5pt) node[below right=1pt, lbl] {$P' = (x, y, 0)$};
+
+    % Axis tick labels (x, y, z)
+    \node[below left=1pt, dimlbl, black!75] at (Px) {$x$};
+    \node[above=1pt, dimlbl, black!75] at (Py) {$y$};
+    \node[left=2pt, dimlbl, black!75] at (Pz) {$z$};
+
+\end{tikzpicture}
+\end{center}
+
+
+---
+
+::: {.callout-note  icon=false}
+
+## Integración en coordenadas esféricas
+
+\small
+
+El elemento de volumen es ahora (ver de nuevo [\textcolor{blue}{construcción GeoGebra}](https://www.geogebra.org/classic/jp9nnf8j) )
+$$dxdydz = \rho^2\sin\varphi\; d\rho\, d\varphi\, d\theta$$
+y, de nuevo, si $\Omega^*$ es $\Omega$ expresada en $(\rho,\varphi,\theta)$ entonces:
+$$\scriptsize
+\iiint_\Omega f(x,y,z)\, dxdydz = \iiint_{\Omega^*}\; f(\rho\sin\varphi\cos\theta,\, \rho\sin\varphi\sin\theta,\, \rho\cos\varphi)\, \rho^2\sin\varphi\, d\rho\, d\varphi\, d\theta
+$$
+
+\normalsize
+
+:::
+
 
 ::: {.callout-tip  appearance="minimal"}
 
 \small
 
-\textbf{\textcolor{blue}{Ejercicio 23A08.}} Usa coordenadas esféricas para calcular el volumen de la bola $x^2+y^2+z^2\le R^2$ mediante $\displaystyle\iiint_\Omega 1\, dxdydz$, y comprueba que obtienes $\tfrac43\pi R^3$.
+\textbf{\textcolor{blue}{Ejercicio 23A09.}} Usa coordenadas esféricas para calcular el volumen de la bola (esfera sólida) $x^2+y^2+z^2\le R^2$ y comprueba que obtienes $\tfrac43\pi R^3$.
+
+\textbf{\textcolor{blue}{Ejercicio 23A10.}} Calcular $\iiint_D (x^2 + y^2 + z^2) \, \mathrm{d}x \, \mathrm{d}y \, \mathrm{d}z$, siendo
+$$
+D = \{(x, y, z) \mid x^2 + y^2 + z^2 \leqslant 4,\, 0 \leqslant x \leqslant y,\, z \geqslant 0\}
+$$
+
 
 \normalsize
 
 :::
+
+\small De nuevo, te animamos a buscar más ejercicios similares en libros de Cálculo como los que hemos mencionado antes. 
 
