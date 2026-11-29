@@ -432,3 +432,136 @@ $$x \ge 0, y \ge 0, x^2 + y^2 ≤ 4, x \le z \le 32− x$$
 \normalsize
 
 :::
+
+# Cambio de variable: coordenadas polares, cilíndricas y esféricas
+
+::: {.callout-note  icon=false}
+
+## Coordenadas polares y cilíndricas
+
+\small
+
+Recuerda de la Sesión 16 el cambio a *coordenadas polares* $(r,\theta)$ en el plano, con $x = r\cos\theta$, $y = r\sin\theta$. Para integrar necesitamos además cómo cambia el elemento de área:
+$$dxdy = r\, dr\, d\theta$$
+(un pequeño "rectángulo polar" de lados $dr$ y $r\, d\theta$ tiene área $r\, dr\, d\theta$). Si $D^*$ es la región $D$ expresada en coordenadas $(r,\theta)$:
+$$\iint_D f(x,y)\, dxdy = \iint_{D^*} f(r\cos\theta, r\sin\theta)\; r\, dr\, d\theta$$
+
+Las **coordenadas cilíndricas** $(r,\theta,z)$ en el espacio son solo coordenadas polares en $XY$ más la $z$ de siempre: $x = r\cos\theta$, $y = r\sin\theta$, $z=z$, con $dxdydz = r\, dr\, d\theta\, dz$, es decir
+$$\iiint_\Omega f\, dxdydz = \iiint_{\Omega^*} f(r\cos\theta, r\sin\theta, z)\; r\, dr\, d\theta\, dz$$
+
+\normalsize
+
+:::
+
+---
+
+::: {.callout-note  icon=false}
+
+## Coordenadas esféricas
+
+\small
+
+Las **coordenadas esféricas** $(\rho,\varphi,\theta)$ localizan un punto del espacio mediante su distancia al origen $\rho$, el ángulo $\varphi$ con el semieje $Z$ positivo ($0\le\varphi\le\pi$) y el ángulo $\theta$ de siempre en el plano $XY$ ($0\le\theta < 2\pi$):
+$$x = \rho\sin\varphi\cos\theta, \qquad y = \rho\sin\varphi\sin\theta, \qquad z = \rho\cos\varphi$$
+El elemento de volumen es ahora
+$$dxdydz = \rho^2\sin\varphi\; d\rho\, d\varphi\, d\theta$$
+y, de nuevo, si $\Omega^*$ es $\Omega$ expresada en $(\rho,\varphi,\theta)$:
+$$\begin{aligned}
+\iiint_\Omega f(x,y,z)\, dxdydz = \iiint_{\Omega^*}\; &f(\rho\sin\varphi\cos\theta,\, \rho\sin\varphi\sin\theta,\, \rho\cos\varphi)\\
+&\times\, \rho^2\sin\varphi\, d\rho\, d\varphi\, d\theta
+\end{aligned}$$
+No vemos aquí de dónde salen estos factores ($r$, o $\rho^2\sin\varphi$): no son más que las versiones polar/esférica de "el área o volumen de una caja pequeña", igual que $dxdy$ o $dxdydz$ lo son en cartesianas.
+
+\normalsize
+
+:::
+
+---
+
+::: {.callout-note  icon=false}
+
+## El cono, ahora en coordenadas cilíndricas
+
+\small
+
+Retomamos el cono de la primera sección. Su simetría circular lo hace perfecto para coordenadas cilíndricas: el disco $D: x^2+y^2\le R^2$ es simplemente $D^*: 0\le r\le R,\ 0\le\theta\le 2\pi$ (¡un rectángulo en $(r,\theta)$!), y la condición $\frac{h}{R}\sqrt{x^2+y^2}\le z\le h$ se convierte en $\frac{h}{R}r \le z \le h$. Así
+$$\begin{aligned}
+V &= \int_0^{2\pi}\int_0^R\int_{\frac{h}{R}r}^{h} r\, dz\, dr\, d\theta = \int_0^{2\pi}\int_0^R \left(h - \frac{h}{R}r\right) r\, dr\, d\theta\\
+&= 2\pi\cdot\frac{R^2h}{6} = \frac13\pi R^2 h
+\end{aligned}$$
+Sin raíces cuadradas: exactamente lo que habíamos prometido.
+
+\normalsize
+
+:::
+
+::: {.callout-tip  appearance="minimal"}
+
+\small
+
+\textbf{\textcolor{blue}{Ejercicio 23A08.}} Usa coordenadas esféricas para calcular el volumen de la bola $x^2+y^2+z^2\le R^2$ mediante $\displaystyle\iiint_\Omega 1\, dxdydz$, y comprueba que obtienes $\tfrac43\pi R^3$.
+
+\normalsize
+
+:::
+
+# Curvas paramétricas: velocidad, longitud y trabajo
+
+::: {.callout-note  icon=false}
+
+## El vector velocidad
+
+\small
+
+En la Sesión 16 definimos una curva paramétrica en el espacio $c(t) = (x(t), y(t), z(t))$, $t\in[a,b]$, y nos preguntamos cómo calcular su velocidad. Ya podemos responder: si $c(t)$ es derivable, el **vector velocidad** es, sencillamente, la derivada componente a componente
+$$c'(t) = (x'(t), y'(t), z'(t))$$
+Es un vector tangente a la curva en el punto $c(t)$, que apunta en la dirección del movimiento. Su longitud $|c'(t)| = \sqrt{x'(t)^2+y'(t)^2+z'(t)^2}$ es la **rapidez** (la celeridad, el valor absoluto de la velocidad) en el instante $t$.
+
+\normalsize
+
+:::
+
+---
+
+::: {.callout-note  icon=false}
+
+## Longitud de una curva
+
+\small
+
+En un intervalo de tiempo muy pequeño $dt$, recorremos (aproximadamente, en línea recta) una distancia $|c'(t)|\, dt$: rapidez por tiempo. Sumando (¡una suma de Riemann!) estas distancias infinitesimales a lo largo de $[a,b]$ obtenemos la **longitud** de la curva:
+$$L = \int_a^b |c'(t)|\, dt$$
+
+\normalsize
+
+:::
+
+---
+
+::: {.callout-note  icon=false}
+
+## Trabajo de un campo de fuerzas
+
+\small
+
+Recuerda de la Sesión 16 un **campo de fuerzas** $\vec F(x,y,z) = (F_1, F_2, F_3)$ (como el campo gravitatorio). Si una partícula recorre la curva $c(t)$, $t\in[a,b]$, el **trabajo** que realiza $\vec F$ a lo largo del recorrido es
+$$W = \int_a^b \vec F(c(t)) \cdot c'(t)\, dt$$
+El integrando $\vec F(c(t))\cdot c'(t)$ es, en cada instante, "la componente de la fuerza en la dirección del movimiento" multiplicada por la rapidez: exactamente *fuerza por desplazamiento*, como en Física elemental, pero ahora instante a instante.
+
+\normalsize
+
+:::
+
+::: {.callout-tip  appearance="minimal"}
+
+\small
+
+\textbf{\textcolor{blue}{Ejercicio 23A09.}} Sea $c(t) = (\cos t, \sin t, t)$ para $t\in[0, 2\pi]$ (una hélice). Calcula $c'(t)$, la rapidez $|c'(t)|$ y la longitud $L$ de la hélice.
+
+$\quad$
+
+\textbf{\textcolor{blue}{Ejercicio 23A10.}} Para la misma hélice del ejercicio anterior, calcula el trabajo realizado por el campo de fuerzas $\vec F(x,y,z) = (y, x, 2z)$ a lo largo de la curva.
+
+\normalsize
+
+:::
