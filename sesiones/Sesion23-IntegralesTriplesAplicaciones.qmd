@@ -23,9 +23,7 @@ format:
 
 **Sesión 23. Integrales triples. Aplicaciones de la integral.**
 
-\textit{[Foto de portada pendiente]}
-
-+ [Notebook de la sesión en Colab]()
+![](./portadasSesiones/23-ibisbilll.JPG){width="80%" fig-align="center"}
 
 ---
 
@@ -36,30 +34,49 @@ format:
 
 ```
 
-# Integrales triples
+
+# Introducción
+
 
 ::: {.callout-note  icon=false}
 
-\small
+### El papel de la integración
 
-Hoy damos dos pasos. Primero, una extensión rápida: las integrales triples, para funciones $w = f(x,y,z)$ de tres variables. Después, la pregunta que de verdad nos interesa: ¿para qué sirve todo esto? Veremos que la integral (simple, doble o triple) es el lenguaje natural para expresar **tamaño**, **promedio**, **masa** y **centro de masa** de un objeto.
+\scriptsize
+
+En esta sesión vamos a continuar el recorrido que empezamos en la Sesión 13, cuando empezamos a calcular la integral de una función $y = f(x)$ de una variable en un intervalo $[a, b]$. En la Sesión 21 vimos como definir la integral doble para el caso de una función $z = f(x, y)$. Y vimos que la principal diferencia con respecto al caso de una variable estriba en que en las integrales doble el recinto de integración puede ser mucho más complicado que un rectángulo. Esa nueva situación nos obliga a desarrollar con mucho cuidado tanto la teoría con la que se define la integral (con la idea de conjuntos de medida cero) como los métodos de cálculo de las integrales mediante el Teorema de Fubini que hemos visto en la sesión previa.
+
+\quad
+
+Ahora, en primer lugar, vamos a definir la **integral triple** de una función $w = f(x, y, z)$ en una región sólida del espacio. Afortunadamente, en este caso tanto la teoría como el cálculo mediante el Teorema de Fubini se extienden de manera natural. No hay novedades conceptuales destacables al pasar de integrales dobles a triples. 
+
+\quad
+
+Pero hasta ahora toda la motivación que hemos dado para las integrales venía de las nociones geométricas de área y volumen. Al llegar a la integral triple, esa motivación geométrica empieza a quedarse corta (con $w = f(x, y, z)$ tenemos un problema en dimensión cuatro). Eso nos lleva a explorar otras aplicaciones de las integrales, cuya discusión hemos diferido hasta disponer del conjunto de integrales simples, dobles y triples que vamos a ver en este curso. Esas aplicaciones incluyen (entre otras muchas que no tenemos tiempo para ver) el cálculo de valores medios, masas o cargas totales y centros de masa. Todas esas aplicaciones se basan en un patrón que interpreta las sumas de Riemann como la **suma de contribuciones infinitesimales** a la cantidad que calculamos. La integración es así, en las aplicaciones a la Ciencia y la Ingeniería, nuestra herramienta básica para **pasar de lo microscópico a lo macroscópico**.
 
 \normalsize
 
 :::
 
+# Integrales triples
+
 ::: {.callout-note  icon=false}
 
 ## De las integrales dobles a las triples
 
-\small
+\scriptsize
 
-La teoría de la Sesión 21 se traslada a tres dimensiones **casi sin cambios**:
+La teoría de la Sesión 21 sobre integrales dobles se traslada a tres dimensiones *casi sin cambios*. empezamos definiendo 
+$$\small\displaystyle\iiint_{B} f\, dxdydz$$ 
+donde la *caja rectangular* $B = [a_1, b_1]\times[a_2, b_2]\times[a_3, b_3]$ es el análogo tridimesional de un rectángulo del plano. Entonces
 
-$(1)$ Partimos una caja $\Omega_0 = [a,b]\times[c,d]\times[e,g]$ en subcajas, con volúmenes $\Delta V_{ijk} = \Delta x_i\, \Delta y_j\, \Delta z_k$ en lugar de áreas $\Delta A_{ij}$.
-$(2)$ La suma de Riemann **triple** es $\displaystyle S = \sum_{i,j,k} f(x_i^*, y_j^*, z_k^*)\, \Delta V_{ijk}$, y la integral triple $\displaystyle\iiint_{\Omega_0} f\, dxdydz$ se define exactamente igual, atrapándola entre sumas superiores e inferiores.
-$(3)$ Las funciones continuas (y, más en general, las acotadas con discontinuidades de medida cero) son integrables.
-$(4)$ Valen las mismas propiedades: linealidad, monotonía, aditividad en el dominio.
+
+$(1)$ Para construir la definición teórica partimos la caja $B$ en *subcajas* $B_{ijk}$, con volúmenes $\Delta x_i\, \Delta y_j\, \Delta z_k$.  La suma de Riemann *triple* es 
+$$\small\displaystyle S = \sum_{i,j,k} f(x_i^*, y_j^*, z_k^*)\, \Delta x_i\, \Delta y_j\, \Delta z_k$$ 
+donde el punto $(x_i^*, y_j^*, z_k^*)$ pertenece a $B_{ijk}$.  
+$(2)$ La integral triple  se define exactamente igual, atrapándola entre sumas superiores $U(f, P)$ e inferiores $L(f, P)$ cuando el diámetro de la partición $P$ tiende a 0.  
+$(3)$ Las funciones continuas (y, más en general, las acotadas con discontinuidades de medida cero) son integrables.  
+$(4)$ Se mantienen las propiedades de linealidad, monotonía y aditividad en el dominio.  
 $(5)$ Para integrar sobre un recinto acotado $\Omega$ que no es una caja, extendemos $f$ por $0$ fuera de $\Omega$, exactamente como en la Sesión 21.
 
 \normalsize
@@ -74,15 +91,78 @@ $(5)$ Para integrar sobre un recinto acotado $\Omega$ que no es una caja, extend
 
 \small
 
-Igual que en el plano, el Teorema de Fubini también reduce una integral triple a integrales de menos variables. Decimos que $\Omega$ es **simple respecto a $z$** si existe una región $D$ del plano $XY$ (verticalmente u horizontalmente simple, como en la Sesión 22) y funciones continuas $\psi_1(x,y) \leq \psi_2(x,y)$ en $D$ tales que
-$$\Omega = \{(x,y,z) : (x,y) \in D,\ \psi_1(x,y) \leq z \leq \psi_2(x,y)\}$$
-Entonces
-$$\iiint_\Omega f(x,y,z)\, dxdydz = \iint_D \left(\int_{\psi_1(x,y)}^{\psi_2(x,y)} f(x,y,z)\, dz\right) dxdy$$
-Y la integral doble que queda sobre $D$ se calcula exactamente como en la Sesión 22. Para describir $\Omega$, pensamos en una recta vertical (paralela al eje $Z$) que atraviesa $\Omega$ entrando por $z = \psi_1(x,y)$ y saliendo por $z = \psi_2(x,y)$.
+El Teorema de Fubini reduce una integral triple a tres integrales iteradas de una variable, cuando el dominio de integración es una región *simple*. Usaremos esta [\textcolor{blue}{construcción GeoGebra}](https://www.geogebra.org/classic/wﬀrjunh) para ilustrar a qué nos referimos al hablar de regiones simples, como la de la figura.
+
+\hfil ![](./fig/S23-Fubini3d.jpg){width="25%"} \hfil
+
+Esta figura es **simple respecto a $z$** porque su **proyección** o sombra sobre el plano $XY$ (la región naranja) es una región $D$ vertical u horizontalmente simple y existen funciones continuas $\psi_1(x,y) \leq \psi_2(x,y)$ en $D$ tales que
+$$\small
+\Omega = \bigl\{(x,y,z) :\;  (x, y)\in D,\;\; 
+\overbrace{\psi_1(x, y)}^{\text{borde inferior}}\le z \le \overbrace{\psi_2(x, y)}^{\text{borde superior}}\bigr\}
+$$
 
 \normalsize
 
 :::
+
+---
+
+
+::: {.callout-note  icon=false}
+
+# Límites de integración para una región simple 
+
+Entonces, si $\Omega$ es una región simple en $z$ y su proyección sobre el plano $XY$ es la región $D$ (en este ejemplo horizontalmente simple) dada por:
+$$\small
+D = \bigl\{(x,y) : a\le y\le b, \phi_1(y)\le x\le\phi_2(y)\bigr\}
+$$
+Entonces el Teorema de Fubini expresa la integral triple como una integral iterada:
+$$
+\scriptsize\iiint_\Omega f(x,y,z)\, dxdydz = 
+\int_{y = a}^{y = b}
+\underbrace{\int_{x = \phi_1(y)}^{x = \phi_2(y)} 
+\underbrace{\int_{z = \psi_1(x,y)}^{z = \psi_2(x,y)} f(x,y,z)\, dz}_{x, y\text{ se consideran constantes}}
+}_{y\text{ se considera constante}}
+\,dx\, dy
+$$
+Para describir una región $\Omega$ como esta pensamos en una recta vertical (paralela al eje $Z$) que despega de un punto $(x, y)$ de la región $D$ del plano y atraviesa $\Omega$ entrando por $z = \psi_1(x,y)$ y saliendo por $z = \psi_2(x,y)$. 
+
+En este caso hemos pensado en el orden $dz\,dx\,dy$. Pero existen resultados similares para regiones que sean simples en cualquiera de los otros órdenes posibles (en total hay seis tipos).
+
+\normalsize
+
+:::
+
+---
+
+::: {.callout-note  icon=false}
+
+## Un ejemplo muy sencillo: un prisma triangular
+
+\small
+  
+Vamos a hallar $\iiint_\Omega x z\,dx\,dy\,dz$ donde $\Omega$ es el recinto limitado por los planos coordenados y los planos $p_1 : x+ y= 1$ y $p_2: z= 4$. Puedes usar esta [\textcolor{blue}{construcción GeoGebra}](https://www.geogebra.org/classic/ygwya22d) para visualizar la región de integración.
+
+\hfil ![](./fig/S23-EjemploFubini-01.png){width="16%"} \hfil
+
+La proyección de $\Omega$ en el plano $XY$ es el triángulo $D$ en el que $0 \le x \le 1$ y para cada uno de esos $x$ es $0\le y \le 1 - x$. Así pues la integral triple es:
+$$
+\iiint_\Omega z\,dx\,dy\,dz = 
+\int_{x = 0}^{x = 1}\int_{y = 0}^{y = 1 - x}\int_{z = 0}^{z = 4} x z\, dz\,dy\, dx
+$$
+\normalsize
+:::
+
+::: {.callout-tip  appearance="minimal"}
+
+\small
+
+\textbf{\textcolor{blue}{Ejercicio 23A01.}} (a) Acaba la integral iterada. (b) ¿La función $x z$ es visible en la figura que hemos usado? (c) Sea $\Omega$ el sólido limitado por los planos coordenados y el plano $x+y+z=1$ (un tetraedro). Calcula $\iiint_\Omega x\, dxdydz$.
+\normalsize
+
+:::
+
+
 
 ---
 
@@ -92,13 +172,15 @@ Y la integral doble que queda sobre $D$ se calcula exactamente como en la Sesió
 
 \small
 
-Sea $\Omega$ el sólido cónico de radio $R$ y altura $h$, con vértice en el origen y tapa plana circular a altura $h$ (como en esta [\textcolor{blue}{construcción GeoGebra}](https://www.geogebra.org/m/wffrjunh)). Su proyección sobre el plano $XY$ es el disco $D: x^2+y^2\leq R^2$, que describimos horizontalmente simple:
+Sea $\Omega$ el sólido cónico de radio $R$ y altura $h$, con vértice en el origen y tapa plana circular a altura $h$ (como en esta [\textcolor{blue}{construcción GeoGebra}](https://www.geogebra.org/clasic/mh6jafvf)). Su proyección sobre el plano $XY$ es el disco $D: x^2+y^2\leq R^2$, que describimos como horizontalmente simple:
 $$-R \leq y \leq R, \qquad \varphi_1(y) = -\sqrt{R^2-y^2} \;\leq\; x \;\leq\; \varphi_2(y) = \sqrt{R^2-y^2}$$
-Y, para cada $(x,y) \in D$, $z$ recorre $\Omega$ desde la superficie lateral del cono hasta la tapa:
+Y, para cada $(x,y) \in D$, $z$ recorre $\Omega$ desde la superficie lateral del cono hasta la tapa plana $z = h$:
 $$\psi_1(x,y) = \frac{h}{R}\sqrt{x^2+y^2} \;\leq\; z \;\leq\; \psi_2(x,y) = h$$
-Así, el volumen de $\Omega$ es
-$$V = \int_{-R}^{R}\int_{\varphi_1(y)}^{\varphi_2(y)}\int_{\psi_1(x,y)}^{\psi_2(x,y)} 1\, dz\, dx\, dy$$
-
+Así, el volumen de $\Omega$ es (¡fíjate en que integramos la función 1, por eso es un volumen!)
+$$
+V = \int_{y_{min} = -R}^{y_{máx} = R}\int_{x_{izda} = -\sqrt{R^2-y^2}}^{x_{dcha} =\sqrt{R^2-y^2}}\int_{z_{abajo} =\frac{h}{R}\sqrt{x^2+y^2}}^{z_{arriba} =h} \textcolor{red}{\Large 1}\, dz\, dx\, dy
+$$
+Como ves, esta integral es complicada. ¡No la vamos a hacer así! Cuando aprendamos a aprovechar la *simetría circular* del cono resultará mucho más fácil. Recuerda también que ya obtuvimos este volumen mediante el Principio de Cavalieri.
 \normalsize
 
 :::
@@ -107,23 +189,14 @@ $$V = \int_{-R}^{R}\int_{\varphi_1(y)}^{\varphi_2(y)}\int_{\psi_1(x,y)}^{\psi_2(
 
 \small
 
-\textbf{\textcolor{darkgreen}{Ejercicio 23C01.}} Termina de calcular la integral anterior (¡usa `sympy`!) y comprueba que obtienes $V = \tfrac13\pi R^2 h$, el mismo valor que ya habías encontrado con el Principio de Cavalieri en el Ejercicio 21A03.
+\textbf{\textcolor{blue}{Ejercicio 23A02.}} Termina de calcular la integral anterior (¡usa `sympy`!) y comprueba que obtienes $V = \tfrac13\pi R^2 h$, el mismo valor que ya habías encontrado con el Principio de Cavalieri en el Ejercicio 21A03.
 
 \normalsize
 
 :::
 
-::: {.callout-tip  appearance="minimal"}
 
-\small
-
-\textbf{\textcolor{blue}{Ejercicio 23A01.}} Sea $\Omega$ el sólido limitado por los planos coordenados y el plano $x+y+z=1$ (un tetraedro). Descríbelo como una región simple respecto a $z$ (identifica $D$ y $\psi_1, \psi_2$) y calcula $\displaystyle\iiint_\Omega x\, dxdydz$.
-
-\normalsize
-
-:::
-
-# Simetría en integrales triples
+# Simetría en las integrales triples
 
 ::: {.callout-note  icon=false}
 
@@ -131,10 +204,14 @@ $$V = \int_{-R}^{R}\int_{\varphi_1(y)}^{\varphi_2(y)}\int_{\psi_1(x,y)}^{\psi_2(
 
 \small
 
-Como en la Sesión 22, la simetría de $\Omega$ combinada con la paridad de $f$ permite a veces evitar el cálculo por completo. Por ejemplo, supongamos que $\Omega$ es **simétrico respecto al plano $YZ$**, es decir $(x,y,z) \in \Omega \Leftrightarrow (-x,y,z) \in \Omega$, y que $f$ es **impar en $x$**: $f(-x,y,z) = -f(x,y,z)$ para todo $(x,y,z)\in\Omega$. Entonces
-$$\iiint_\Omega f(x,y,z)\, dxdydz = 0$$
-La razón es la misma que en la Sesión 22: fijado $(y,z)$, por Fubini integramos primero en $x$ sobre un intervalo simétrico respecto a $0$ (la sección de $\Omega$ en ese $(y,z)$), y la integral de una función impar en un intervalo simétrico es $0$ (Sesión 14). El resto de la integral (en $y$ y $z$) es entonces la integral de la función $0$.
+Como en la Sesión 22, la simetría de la región de integración $\Omega$ combinada con la paridad de $f$ permite a veces evitar el cálculo por completo o reducir la región a la mitad. Por ejemplo, supongamos que:
 
+$(1)$ $\Omega$ es *simétrico respecto al plano $YZ$* y que. 
+$(2)$ $f$ es *impar en $x$*: $f(-x,y,z) = -f(x,y,z)$ para todo $(x,y,z)\in\Omega$. 
+
+Entonces 
+$$\iiint_\Omega f(x,y,z)\, dxdydz = 0$$
+Este es sólo un ejemplo de las diversas versiones de uso de la simetría, análogas a las que vimos en el caso de las integrales dobles. 
 \normalsize
 
 :::
@@ -143,7 +220,7 @@ La razón es la misma que en la Sesión 22: fijado $(y,z)$, por Fubini integramo
 
 \small
 
-\textbf{\textcolor{firebrick}{Ejercicio 23B01.}} Generaliza la discusión anterior, como hicimos en la Sesión 22 para el plano: (a) ¿Qué cambia si $f$ es **par** en $x$, en vez de impar? (b) Enuncia los resultados análogos para simetría de $\Omega$ respecto a los planos $XZ$ y $XY$ (con $f$ par o impar en $y$, o en $z$, respectivamente). (c) Si $\Omega$ es simétrico respecto a los **tres** planos coordenados y $f$ es par en $x$, en $y$ y en $z$, ¿cómo se relaciona $\displaystyle\iiint_\Omega f\, dxdydz$ con la integral sobre $\Omega \cap \{x\geq0, y\geq0, z\geq0\}$?
+\textbf{\textcolor{blue}{Ejercicio 23A03.}} (a) ¿Qué cambia si $f$ es **par** en $x$, en vez de impar? (b) Si $\Omega$ es simétrico respecto *a los tres* planos coordenados y $f$ es par en $x$, en $y$ y en $z$, ¿qué consecuencia tienen esas simetrías para $\displaystyle\iiint_\Omega f\, dxdydz$?
 
 \normalsize
 
@@ -151,63 +228,24 @@ La razón es la misma que en la Sesión 22: fijado $(y,z)$, por Fubini integramo
 
 # Aplicaciones de la integral
 
-::: {.callout-note  icon=false}
-
-\small
-
-Ya vimos en la Sesión 21 que $\displaystyle\iint_D 1\, dxdy$ es el área de $D$: la integral de la función constante $1$ mide el **tamaño** del conjunto. Esa no es una coincidencia aislada, sino la primera aparición de un patrón que se repite una y otra vez en las aplicaciones del Cálculo: muchas magnitudes (tamaño, promedio, masa, centro de masa...) se obtienen **sumando contribuciones infinitesimales**, es decir, integrando. Dedicamos el resto de la sesión a explorar este patrón, siempre en paralelo en una, dos y tres dimensiones.
-
-\normalsize
-
-:::
-
-# Midiendo conjuntos: longitud, área y volumen
 
 ::: {.callout-note  icon=false}
 
-## La integral de la función $1$
+## La integral de la función $1$ es el tamaño (longitud, área o volumen) del conjunto
 
 \small
 
-En cualquier dimensión, integrar la función constante $1$ sobre un conjunto mide su tamaño:
+Ya vimos en la Sesión 21 que el área de una región $D$ del plano se puede calcular como $\displaystyle\iint_D 1\, dxdy$. En general, en cualquier dimensión, integrar la función constante $1$ sobre un conjunto mide su tamaño:  
 
-$(1)$ $[a,b] \subset \mathbb{R}$: $\quad\displaystyle\int_a^b 1\, dx = b - a \quad$ (longitud del intervalo)
-$(2)$ $D \subset \mathbb{R}^2$ (acotado): $\quad\displaystyle\iint_D 1\, dxdy = \text{Área}(D)\quad$ (Sesión 21)
-$(3)$ $\Omega \subset \mathbb{R}^3$ (acotado): $\quad\displaystyle\iiint_\Omega 1\, dxdydz = \text{Vol}(\Omega)$
+$(1)$ $[a,b] \subset \mathbb{R}$: $\quad\int_a^b 1\, dx = b - a \quad$ Longitud del intervalo.  
 
-El patrón es siempre el mismo: una caja (o rectángulo, o intervalo) diminuta de "tamaño" $\Delta x$ (o $\Delta A$, o $\Delta V$) contribuye exactamente ese tamaño a la suma de Riemann, porque la altura que multiplica es $1$.
+$(2)$ $D \subset \mathbb{R}^2$ (acotado): $\quad\iint_D 1\, dxdy = \text{Área}(D)$. 
 
-\normalsize
+$(3)$ $\Omega \subset \mathbb{R}^3$ (acotado): $\quad\iiint_\Omega 1\, dxdydz = \text{Volumen}(\Omega)$.   
 
-:::
+Esto se debe a que las sumas de Riemann en ese caso (integral de 1) son las sumas de las longitudes, (resp. área, volumen) de los intervalos (resp. rectángulos, cajas) de la partición.
 
-::: {.callout-tip  appearance="minimal"}
-
-\small
-
-\textbf{\textcolor{blue}{Ejercicio 23A02.}} Calcula el volumen del sólido $\Omega$ comprendido entre el plano $z=0$ y el plano $z = x+y+2$, sobre el cuadrado $[0,1]\times[0,1]$.
-
-\normalsize
-
-:::
-
-# El valor medio de una función
-
-::: {.callout-note  icon=false}
-
-## Promedio de una función sobre un conjunto
-
-\small
-
-¿Cómo se generaliza "la media de varios números" a una función que varía de forma continua? Se promedia dividiendo entre el tamaño del conjunto en lugar de entre el número de datos:
-
-$(1)$ $y = f(x)$ en $[a, b]$: $\quad\text{promedio} = \dfrac{1}{b - a}\displaystyle\int_a^b f(x)\, dx$
-
-$(2)$ $z = f(x, y)$ en $D \subset \mathbb{R}^2$: $\quad\text{promedio} = \dfrac{1}{\text{Área}(D)}\displaystyle\iint_D f(x,y)\, dxdy$
-
-$(3)$ $w = f(x,y,z)$ en $\Omega \subset \mathbb{R}^3$: $\quad\text{promedio} = \dfrac{1}{\text{Vol}(\Omega)}\displaystyle\iiint_\Omega f(x,y,z)\, dxdydz$
-
-En los tres casos, "promedio $\times$ tamaño $=$ integral": si repartieras el valor promedio de manera uniforme por todo el conjunto, la integral (el "total acumulado") no cambiaría.
+Es **muy importante** entender que aunque una integral doble de 1 se puede *interpretar* como un área, también hemos interpretado una integral simple $\int_a^b f(x)dx$ como un área cuando $f$ es no negativa en $[a, b]$. Las integrales no **son** áreas, volúmenes, etc. Son operaciones matemáticas que admiten múltiples interpretaciones. A continuación veremos varias de esas interpretaciones. 
 
 \normalsize
 
@@ -215,32 +253,79 @@ En los tres casos, "promedio $\times$ tamaño $=$ integral": si repartieras el v
 
 ---
 
-::: {.callout-tip  appearance="minimal"}
+::: {.callout-note  icon=false}
+
+### El valor medio de una función en un intervalo
 
 \small
 
-\textbf{\textcolor{blue}{Ejercicio 23A03.}} Calcula el valor promedio de $f(x,y) = xy$ en el cuadrado $[0,1]\times[0,1]$.
+¿Cuál es el *valor medio* de la función $f(x) = x^2$ cuando $x$ recorre el intervalo $[0, 1]$? Para precisar lo que queremos definir, lo podemos reformular asÍ: si elegimos al azar un valor $x$ en ese intervalo ¿cuál es el valor típico de $x^2$ que esperamos? Cuando decimos *al azar*, aquí nos referimos a una forma específica de elegir el punto, lo que llamamos una **distribución de probabilidad uniforme**. Eso significa que si dividimos el intervalo $[0, 1]$ en muchos subintervalos $I_k$ del mismo tamaño, todos los $I_k$ tienen la misma probabilidad de que el valor $x$ elegido al azar caiga en ellos.
 
-$\quad$
+Si hiciéramos ese experimento de elegir un valor al azar un número $N$ muy alto de veces (imagínate $N = 10000$ por ejemplo) , obtendríamos una muestra de valores $x_1, x_2, \ldots, x_N$ y podríamos calcular la media de valores de la función
+$$\dfrac{f(x_1) + f(x_2) + \cdots + f(x_N)}{N} = \dfrac{x_1^2 + x_2^2 + \cdots + x_N^2}{N}$$
 
-\textbf{\textcolor{blue}{Ejercicio 23A04.}} Calcula el valor promedio de $f(x,y,z) = x + y + z$ en el cubo $[0,1]\times[0,1]\times[0,1]$. Antes de calcular nada, ¿puedes adivinar el resultado pensando en la simetría del cubo?
+Se puede demostrar que cuando $N\to\infty$, estas sumas tienden al valor  
+$$\mu_{[a, b]}(f) = \dfrac{1}{b - a}\displaystyle\int_a^b f(x)\, dx$$
+que denominaremos **valor medio** (o promedio) de  $f$ en $[a, b]$.
+
+
 
 \normalsize
 
 :::
 
+---
+
+::: {.callout-note  icon=false}
+
+### Valor medio en dimensiones más altas
+
+\small
+
+La idea de.valor medio que acabamos de introducir se extiende de manera natural a dimensiones superiores. Siempre tenemos como ingredientes una función y una región:
+
+$\bullet$ Dada $z = f(x, y)$ en una región $D \subset \mathbb{R}^2$ su valor medio en $D$ es
+$$\mu_D(f) = \dfrac{1}{\text{Área}(D)}\displaystyle\iint_D f(x,y)\, dxdy$$
+
+$\bullet$  Dada $w = f(x,y,z)$ en una región sólida $\Omega \subset \mathbb{R}^3$ su valor medio en $\Omega$ es 
+$$
+\mu_\Omega(f) = \dfrac{1}{\text{Vol}(\Omega)}\displaystyle\iiint_\Omega f(x,y,z)\, dxdydz
+$$
+
+En los tres casos que hemos visto se tiene esa misma propiedad: si eliges muchos puntos del conjunto de manera uniforme y calculas los valores de $f$ en esos puntos, la media de los valores de $f$ coincide con el resultado de estas fórmulas integrales. 
+
+\normalsize
+
+:::
+
+::: {.callout-tip  appearance="minimal"}
+
+\small
+
+\textbf{\textcolor{blue}{Ejercicio 23A04.}} (a) Calcula el valor medio de $f(x,y) = xy$ en el cuadrado $[0,1]\times[0,1]$. (b) Calcula el valor medio de $f(x,y,z) = x + y + z$ en el cubo $[0,1]\times[0,1]\times[0,1]$. Pero antes, ¿puedes adivinar el resultado?
+
+\normalsize
+
+:::
+
+
 # Densidad y masa
+
+\small
 
 ::: {.callout-note  icon=false}
 
 ## Densidad de masa en el espacio
 
-\small
 
-Seguramente ya conoces de Física la idea de **densidad** $=$ masa / volumen para un objeto homogéneo. Si el objeto $\Omega$ **no** es homogéneo, la densidad $\rho(x,y,z)$ (masa por unidad de volumen) varía de un punto a otro. En una caja diminuta de volumen $\Delta V$ alrededor de $(x,y,z)$, la masa es aproximadamente $\rho(x,y,z)\, \Delta V$. Sumando (¡una suma de Riemann!) y pasando al límite, la **masa total** es
-$$M = \iiint_\Omega \rho(x,y,z)\, dxdydz$$
 
-**La misma idea sirve para carga eléctrica:** si $\rho$ representa densidad de carga, la fórmula anterior da la carga total $Q$.
+En Física elemental se define la *densidad* como el cociente *masa / volumen* para el caso de un objeto homogéneo (las mismas ideas sirven para carga eléctrica). Si el objeto $\Omega$ **no** es homogéneo, utilizamos una función **densidad puntual** (variable) $\rho(x,y,z)$ que representa el límite del cociente masa/volumen de un entorno cada vez más pequeño (una caja diminuta) de volumen $\Delta x\Delta y\Delta z$ alrededor de $(x,y,z)$. Es decir, la masa de una caja pequeña es aproximadamente 
+$$\small \rho(x,y,z)\, \Delta x\Delta y\Delta z$$
+y esa aproximación mejora al considerar cajas cada vez más pequeñas. Por tanto la **masa total** de $\Omega$ con densidad puntual (variable) $\rho(x,y,z)$ es aproximadamente la suma de Riemann:
+$$\small Masa(\Omega) \approx \sum_{P}\rho(x,y,z)\, \Delta x\Delta y\Delta z$$
+siendo $P$ una partición de $\Omega$ en cajas muy pequeñas. Pasando al límite, la  masa es
+$$\small Masa(\Omega) = \iiint_\Omega \rho(x,y,z)\, dxdydz$$
+
 
 \normalsize
 
@@ -250,72 +335,99 @@ $$M = \iiint_\Omega \rho(x,y,z)\, dxdydz$$
 
 ::: {.callout-note  icon=false}
 
-## Bajando de dimensión: láminas y varillas
+## Densidades en dimensiones más bajas: láminas y varillas
 
 \small
 
-La misma idea, aplanada o estirada, da la densidad en dimensiones menores:
+**Caso bidimensional:** A menudo se estudian problemas en los que interviene un objeto con forma de una **lámina** delgada (cuyo grosor es mucho más pequeño que sus otras dimensiones). Podemos entonces pensar en esa lámina como un subconjunto $D \subset \mathbb{R}^2$. Si su densidad no es homogénea entonces, por analogía con el caso espacial, la **densidad puntual superficial** $\sigma(x,y)$ se define como el límite del cociente **masa / área** de un entorno cada vez más pequeño del punto $(x, y)$. Y en ese caso, la masa total de la lámina se obtiene mediante la integral doble:
+$$Masa(D) = \iint_D \sigma(x,y)\, dxdy$$
+Es muy **importante** entender que en la sesión 21 visualizamos una integral doble como esta pensando que era un volumen (y allí $\sigma$ sería la altura del *"techo"*). Pero aquí *la misma cuenta* se interpreta como masa. 
 
-$(1)$ Para una **lámina** delgada $D \subset \mathbb{R}^2$, la densidad superficial $\sigma(x,y)$ (masa por unidad de **área**) da
-$$M = \iint_D \sigma(x,y)\, dxdy$$
-
-$(2)$ Para una **varilla** delgada en $[a,b]$, la densidad lineal $\lambda(x)$ (masa por unidad de **longitud**) da $\displaystyle M = \int_a^b \lambda(x)\, dx$.
+**Caso unidimensional:** Dada una **varilla** delgada y no homogénea, situada en el intervalo $[a,b]$, se define análogamente su **densidad puntual lineal** $\lambda(x)$ (masa por unidad de longitud). Y la masa total de la varilla será $\displaystyle M = \int_a^b \lambda(x)\, dx$.
 
 \normalsize
 
 :::
 
+
+---
+
+::: {.callout-note  icon=false}
+
+### Centro de masa y otras aplicaciones relacionadas
+
+\small
+
+La introducción de la noción de densidad puntual (de masa, carga, etc.) permite extender al caso *continuo* otros conceptos que en Física elemental se definen para un conjunto *discreto* con $n$ partículas. 
+
+Por ejemplo, dado un conjunto de partículas con masas $m_1, \ldots, m_n$ situadas en puntos con coordenadas 
+$$
+(x_1, y_1, z_1), (x_2, y_2, z_2), \ldots, (x_n, y_n, z_n)
+$$
+su **centro de masa** es el punto de coordenadas
+$$\scriptsize
+\begin{cases}
+x_{CM} = \dfrac{m_1x_1+\cdots+m_nx_n}{m_1+\cdots+m_n},\\[2mm] 
+y_{CM} = \dfrac{m_1y_1+\cdots+m_ny_n}{m_1+\cdots+m_n},\\[2mm]
+z_{CM} = \dfrac{m_1z_1+\cdots+m_nz_n}{m_1+\cdots+m_n}
+\end{cases}
+$$
+Cuando consideramos sistemas con un número cada vez máyor de partículas, cada una de ellas muy pequeña comparada con el tamaño global del sistema (otra vez la perspectiva macro/micro) las sumas que aparecen en estas fórmulas se convierten en sumas de Riemann para integrales triples sobre la región del espacio que ocupan esas partículas. 
+
+\normalsize
+:::
+
+---
+
+::: {.callout-note  icon=false}
+
+### Centro de masa y otras aplicaciones relacionadas
+
+\small
+
+Al pensar así pasamos del caso discreto (micro, a nivel de partículas) al caso continuo de un sólido $\Omega$ en $\mathbb R^3$ (un cuerpo macroscópico) con densidad de masa puntual $\rho(x,y,z)$. Las fórmulas del **centro de masa del sólido** se convierten en
+$$\scriptsize
+\begin{cases}
+x_{CM} = \dfrac{1}{M}\iiint_\Omega \textcolor{red}{x}\, \rho(x,y, z)\, dxdydz,\\[1mm]
+y_{CM} = \dfrac{1}{M}\iiint_\Omega \textcolor{red}{y}\, \rho(x,y, z)\, dxdydz,\\[1mm]
+z_{CM} = \dfrac{1}{M}\iiint_\Omega \textcolor{red}{z}\, \rho(x,y, z)\, dxdydz
+\end{cases}
+$$
+siendo $\small M = \iiint_\Omega \, \rho(x,y, z)\, dxdydz$ la masa total como sabemos.  
+$\bullet$ Estas fórmulas se extienden de manera natural al caso bidimensional y unidimensional (centro de masa de una lámina o varilla), cambiando a la densidad superficial o lineal que corresponda.  
+$\bullet$ Otras nociones de Física para sistemas de partículas (por ejemplo el momento de inercia) se generalizan de la misma manera a fórmulas integrales para el caso continuo.  
+$\bullet$ Fíjate en que ya hemos encontrado posibles interpretaciones de la *integral triple de una función que no es 1*. En Estadística y Probabilidad se aprende la noción de *densidad de probabilidad*, relacionada con esa idea de *elegir puntos al azar* en la región (cuando la probabilidad puede no ser homogénea).
+
+\normalsize
+
+:::
+
+---
+
 ::: {.callout-tip  appearance="minimal"}
 
 \small
+
+**¡Busca más ejercicios como estos en cualquier libro de Cálculo y practica!** Estos de aquí son apenas una muestra de dos de los textos fáciles de localizar en bibliotecas.
 
 \textbf{\textcolor{blue}{Ejercicio 23A05.}} Una lámina triangular $D$ tiene vértices $(0,0)$, $(1,0)$ y $(0,1)$, con densidad superficial $\sigma(x,y) = 1 + x + y$ (en $\text{kg/m}^2$). Calcula su masa total.
 
-\normalsize
+\textbf{\textcolor{blue}{Ejercicio 23A06.}}  (de *Calculus*, Salas, Hille, Etgen, 10ª edición) Calcula la masa y el centro de masas de la placa que ocupa la región $D$ y tiene densidad de masa $\lambda$.
 
-:::
+$1.$ $D : -1 \le x \le 1, \quad 0 \le y \le 1, \quad \sigma(x, y) = x^2$.  
+$2.$ $D : 0 \le x \le 1, \quad 0 \le y \le \sqrt{x}, \quad \sigma(x, y) = x + y$.  
+$3.$ $D : 0 \le x \le 1, \quad x^2 \le y \le 1, \quad \sigma(x, y) = xy$.  
+$4.$ $D : 0 \le x \le \pi, \quad 0 \le y \le \sin x, \quad \sigma(x, y) = y$.  
+$5.$ $D : 0 \le x \le 8, \quad 0 \le y \le \sqrt[3]{x}, \quad \sigma(x, y) = y^2$.  
+$6.$ $D : 0 \le x \le a, \quad 0 \le y \le \sqrt{a^2 - x^2}, \quad \sigma(x, y) = xy$.  
+$7.$ $D : \text{la región triangular de vértices } (0, 0), (1, 2), (1, 3); \quad \sigma(x, y) = xy$.  
+$8.$ $D : \text{la región triangular del primer cuadrante acotada por }$.  
+$x = 0, \, y = 0, \, 3x + 2y = 6; \quad \sigma(x, y) = x + y$.
 
-# Centro de masa
+\textbf{\textcolor{blue}{Ejercicio 23A07.}} (*Calculus*, Rogawski, 2ª edición) Calcula la masa total de la región sólida $W$ definida por 
+$$x \ge 0, y \ge 0, x^2 + y^2 ≤ 4, x \le z \le 32− x$$
+($x, y, z$ en cm) si la densidad puntual de masa es $\rho(x,y,z)= 6y\; (g/cm^3)$.
 
-::: {.callout-note  icon=false}
-
-## Momentos y centro de masa
-
-\small
-
-Para localizar el "punto de equilibrio" de un objeto con densidad variable necesitamos, además de la masa $M$, los **momentos** respecto a cada eje: para una lámina $D$ con densidad $\sigma(x,y)$,
-$$M_x = \iint_D x\, \sigma(x,y)\, dxdy, \qquad M_y = \iint_D y\, \sigma(x,y)\, dxdy$$
-y el **centro de masa** es el punto $(\bar x, \bar y)$ con
-$$\bar x = \frac{M_x}{M}, \qquad \bar y = \frac{M_y}{M}$$
-Para un sólido $\Omega$ con densidad $\rho(x,y,z)$, se añade $\displaystyle M_z = \iiint_\Omega z\, \rho\, dxdydz$, y el centro de masa es $(\bar x, \bar y, \bar z) = (M_x/M,\, M_y/M,\, M_z/M)$.
-
-**Cuidado:** algunos libros llaman $M_x$ al momento respecto al eje $X$ (que usan para calcular $\bar y$, no $\bar x$). Aquí $M_x$ es, más sencillamente, "el momento que necesitas para $\bar x$".
-
-\normalsize
-
-:::
-
----
-
-::: {.callout-tip  appearance="minimal"}
-
-\small
-
-\textbf{\textcolor{firebrick}{Ejercicio 23B02.}} Si la densidad $\rho$ (o $\sigma$) es **constante**, demuestra que el centro de masa coincide con el **promedio** de la posición sobre el conjunto: $\bar x$ es el valor promedio de $f(x,y,z) = x$ en $\Omega$ (¡la densidad constante se cancela entre $M_x$ y $M$!). En este caso especial, el centro de masa se llama también **centroide**, y depende solo de la forma del conjunto, no de su densidad.
-
-$\quad$
-
-\textbf{\textcolor{blue}{Ejercicio 23A06.}} Calcula el centro de masa de la lámina triangular del Ejercicio 23A05.
-
-\normalsize
-
-:::
-
-::: {.callout-tip  appearance="minimal"}
-
-\small
-
-\textbf{\textcolor{darkgreen}{Ejercicio 23C02.}} En el notebook de la sesión: calcula con `scipy.integrate.tplquad` la masa y el centro de masa de una pirámide o un cono con densidad $\rho(x,y,z) = z$ (más denso cerca de la tapa que del vértice). ¿El centro de masa está más cerca de la tapa o del vértice? ¿Te parece razonable?
 
 \normalsize
 
