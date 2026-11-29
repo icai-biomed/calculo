@@ -418,11 +418,11 @@ $1.$ $D : -1 \le x \le 1, \quad 0 \le y \le 1, \quad \sigma(x, y) = x^2$.
 $2.$ $D : 0 \le x \le 1, \quad 0 \le y \le \sqrt{x}, \quad \sigma(x, y) = x + y$.  
 $3.$ $D : 0 \le x \le 1, \quad x^2 \le y \le 1, \quad \sigma(x, y) = xy$.  
 $4.$ $D : 0 \le x \le \pi, \quad 0 \le y \le \sin x, \quad \sigma(x, y) = y$.  
-$5.$ $D : 0 \le x \le 8, \quad 0 \le y \le \sqrt[3]{x}, \quad \sigma(x, y) = y^2$.  
-$6.$ $D : 0 \le x \le a, \quad 0 \le y \le \sqrt{a^2 - x^2}, \quad \sigma(x, y) = xy$.  
-$7.$ $D : \text{la región triangular de vértices } (0, 0), (1, 2), (1, 3); \quad \sigma(x, y) = xy$.  
-$8.$ $D : \text{la región triangular del primer cuadrante acotada por }$.  
-$x = 0, \, y = 0, \, 3x + 2y = 6; \quad \sigma(x, y) = x + y$.
+<!-- $5.$ $D : 0 \le x \le 8, \quad 0 \le y \le \sqrt[3]{x}, \quad \sigma(x, y) = y^2$.   -->
+<!-- $6.$ $D : 0 \le x \le a, \quad 0 \le y \le \sqrt{a^2 - x^2}, \quad \sigma(x, y) = xy$.   -->
+<!-- $7.$ $D : \text{la región triangular de vértices } (0, 0), (1, 2), (1, 3); \quad \sigma(x, y) = xy$.   -->
+<!-- $8.$ $D : \text{la región triangular del primer cuadrante acotada por }$.   -->
+<!-- $x = 0, \, y = 0, \, 3x + 2y = 6; \quad \sigma(x, y) = x + y$. -->
 
 \textbf{\textcolor{blue}{Ejercicio 23A07.}} (*Calculus*, Rogawski, 2ª edición) Calcula la masa total de la región sólida $W$ definida por 
 $$x \ge 0, y \ge 0, x^2 + y^2 ≤ 4, x \le z \le 32− x$$
@@ -437,17 +437,250 @@ $$x \ge 0, y \ge 0, x^2 + y^2 ≤ 4, x \le z \le 32− x$$
 
 ::: {.callout-note  icon=false}
 
-## Coordenadas polares y cilíndricas
+## Coordenadas polares
+
+\small
+En la Sesión 16 ya vimos brevemente el cambio a *coordenadas polares* $(r,\theta)$ en el plano, con $$
+\scriptsize
+\begin{cases}
+x = r\cos\theta\\
+y = r\sin\theta
+\end{cases}
+\qquad\text{ y en consecuencia }x^2 + y^2 = r^2
+$$ 
+como se ilustra en la figura:
+\begin{center}
+\begin{tikzpicture}[
+    scale=0.8,
+    axis/.style={-{Stealth[length=2.2mm, width=1.5mm]}, thick, black!80},
+    vec/.style={-{Stealth[length=2.2mm, width=1.5mm]}, thick, blue!65!black},
+    proj/.style={dashed, gray!75, semithick},
+    lbl/.style={font=\small}
+]
+    % Coordinates of point P (r = 3.6, theta = 32 deg)
+    \def\rad{3.6}
+    \def\ang{32}
+    \coordinate (O) at (0, 0);
+    \coordinate (P) at (\ang:\rad);
+    \coordinate (Px) at ({\rad*cos(\ang)}, 0);
+    \coordinate (Py) at (0, {\rad*sin(\ang)});
+
+    % Axes
+    \draw[axis] (-0.5, 0) -- (3.9, 0) node[right, lbl] {$x$};
+    \draw[axis] (0, -0.5) -- (0, 2.6) node[above, lbl] {$y$};
+
+    % Dashed projections
+    \draw[proj] (P) -- (Px);
+    \draw[proj] (P) -- (Py);
+
+    % Radius vector OP
+    \draw[vec] (O) -- (P) node[pos=0.75, above left=1pt, sloped, lbl] {\tiny $r = \sqrt{x^2 + y^2}$};
+
+    % Angle arc and label
+    \draw[thick, black!80] (1.1, 0) arc[start angle=0, end angle=\ang, radius=1.1];
+    \node[lbl] at ({\ang/2}:1.38) {$\theta$};
+
+    % Point P marker and label
+    \fill[blue!65!black] (P) circle (2pt) node[above right=2pt, black, lbl] {$P(x, y)$};
+
+    % Axis projections and trigonometric labels
+    \node[below=2pt, lbl] at (Px) {$x = r\cos\theta$};
+    \node[left=2pt, lbl] at (Py) {$y = r\sin\theta$};
+\end{tikzpicture}
+\end{center}
+Estas coordenadas son muy útiles para integrales dobles sobre regiones del plano que se describen más fácilmente en coordenadas polares que en cartesianas.
+
+\normalsize
+
+:::
+
+---
+
+::: {.callout-note  icon=false}
+
+## Región simple en polares
+
+La siguiente figura ilustra la clase de región que resulta más fácil de expresar en coordenadas polares para usar el Teorema de Fubini y que llamamos **simple en polares**.
+
+\begin{center}
+\begin{tikzpicture}[
+    scale=0.75,
+    axis/.style={thick, green!40!black},
+    ray/.style={thick, red!85!black},
+    curve/.style={very thick, blue!40!black},
+    shadeD/.style={fill=black!8},
+    lbl/.style={font=\small, text=black},
+    curvelbl/.style={font=\small, text=blue!40!black},
+    declare function={
+        rOne(\t) = 1.65 + 0.35*cos(4*(\t - 15));
+        rTwo(\t) = 3.75 + 0.55*sin(4*(\t - 10));
+    }
+]
+    % Ángulos límite (en grados)
+    \def\thOne{18}
+    \def\thTwo{52}
+
+    % 1. Sombreado de la región D
+    \fill[shadeD]
+        plot[domain=\thOne:\thTwo, samples=60] (\x:{rOne(\x)}) --
+        (\thTwo:{rTwo(\thTwo)}) --
+        plot[domain=\thTwo:\thOne, samples=60] (\x:{rTwo(\x)}) --
+        (\thOne:{rOne(\thOne)}) -- cycle;
+
+    % 2. Ejes coordenados
+    \draw[axis] (-0.5, 0) -- (4.8, 0);
+    \draw[axis] (0, -0.3) -- (0, 3.6);
+
+    % 3. Rayos angulares límite
+    \draw[ray] (0,0) -- (\thOne:4.6);
+    \draw[ray] (0,0) -- (\thTwo:4.2);
+
+    % 4. Curvas de frontera r1(\theta) y r2(\theta)
+    \draw[curve] plot[domain=10:64, samples=70] (\x:{rOne(\x)});
+    \draw[curve] plot[domain=10:62, samples=70] (\x:{rTwo(\x)});
+
+    % 5. Arcos de los ángulos y etiquetas
+    \draw[red!85!black, thick] (0.85, 0) arc (0:\thOne:0.85);
+    \node[red!85!black, font=\footnotesize, anchor=west] at (0.92, 0.16) {$\theta_1$};
+
+    \draw[red!85!black, thick] (0.65, 0) arc (0:\thTwo:0.65);
+    \node[red!85!black, font=\footnotesize, anchor=south west] at (0.28, 0.58) {$\theta_2$};
+
+    % 6. Etiquetas de texto
+    \node[lbl, font=\large\itshape] at (35:2.65) {$D$};
+
+    \node[curvelbl, anchor=west] (lblr1) at (2.3, 0.32) {$r = r_1(\theta)$};
+    \draw[thin, blue!40!black, ->, >=stealth] (lblr1.west) to[out=180, in=290] (35:{rOne(35)-0.08});
+
+    \node[curvelbl, anchor=west] at (10:{rTwo(10)+0.05}) {$r = r_2(\theta)$};
+\end{tikzpicture}
+\end{center}
+
+\normalsize
+
+Para utilizar coordenadas polares en una integral doble sobre una región simple en polares como esta necesitamos saber además cómo cambiar el elemento de área. La relación es $dxdy = r\, dr\, d\theta$. Con esto, el cambio de variables es:
+$$\small\iint_D f(x,y)\, dxdy = 
+%\underbrace{\iint_{D^*}}_{\text{1) cambia la región}} 
+\underbrace{\int_{\theta = \theta_1}^{\theta = \theta_2}\int_{r = r_1(\theta)}^{r = r_2(\theta)}}_{\text{1) región en polares}} 
+\underbrace{f(r\cos\theta, r\sin\theta)}_{\text{2) cambia la función}}\; 
+\underbrace{r\, dr\, d\theta}_{\text{3) cambia los diferenciales}}
+$$
+Cambiar a polares requiere esos **tres pasos**: región, función, diferenciales.
+
+:::
+
+---
+
+::: {.callout-note  icon=false}
+
+## Un ejemplo
+
+\small
+Vamos a calcular $$\iint_D xy^2\, dxdy$$ siendo $D$ la región del primer cuadrante delimitada por las ecuaciones:
+$$\scriptsize y = 0,\quad y = x,\quad x^2 + y^2 = 4
+\overset{\text{en polares}}\implies 
+\theta_1 = 0,\quad  \theta_2 = \pi/4,\quad r_1(\theta) = 0,\quad r_2(\theta) = 2
+$$
+\begin{center}
+\begin{tikzpicture}[
+    scale=0.75,
+    axis/.style={-{Stealth[length=2mm, width=1.4mm]}, thick, black!80},
+    curve/.style={thick, blue!50!black},
+    ray/.style={thick, red!80!black},
+    shadeD/.style={fill=black!8, draw=none},
+    lbl/.style={font=\small},
+    curvelbl/.style={font=\footnotesize}
+]
+    \def\R{2.0}
+    \def\thMax{45}
+
+    % 1. Shaded region D (circular sector: 0 <= r <= 2, 0 <= theta <= pi/4)
+    \fill[shadeD] (0,0) -- (\R, 0) arc (0:\thMax:\R) -- cycle;
+
+    % 2. Coordinate axes
+    \draw[axis] (-0.4, 0) -- (2.7, 0) node[right, lbl] {$x$};
+    \draw[axis] (0, -0.4) -- (0, 2.5) node[above, lbl] {$y$};
+
+    % 3. Reference quarter circle in first quadrant (dashed) & active arc (solid)
+    \draw[dashed, blue!40!black!50, thin] (\R, 0) arc (0:90:\R);
+    \draw[curve, very thick] (\R, 0) arc (0:\thMax:\R);
+
+    % 4. Bounding rays y = 0 and y = x
+    \draw[ray, very thick] (0,0) -- (\R, 0);
+    \draw[ray, very thick] (0,0) -- (\thMax:2.45) node[above right, curvelbl, red!80!black] {$y = x$};
+
+    % 5. Angle arc theta = pi/4
+    \draw[red!80!black, thick] (0.65, 0) arc (0:\thMax:0.65);
+    \node[red!80!black, font=\scriptsize, anchor=west] at (0.32, 0.15) {$\theta = \frac{\pi}{4}$};
+
+    % 6. Tick marks and labels
+    \fill[black] (\R, 0) circle (1.3pt) node[below=2pt, font=\scriptsize] {$2$};
+    \node[lbl, font=\large\itshape] at (25:1.5) {$D$};
+    \node[curvelbl, blue!50!black, anchor=west] at (22.5:2.08) {$x^2 + y^2 = 4$};
+\end{tikzpicture}
+\end{center}
+La integral en polares para este ejemplo es:
+$$\small\iint_D f(x,y)\, dxdy = 
+\underbrace{\int_{\theta = 0}^{\theta = \pi/4}\int_{r = 0}^{r = 2}}_{\text{1) región en polares}} 
+\underbrace{(r\cos\theta\; r^2\sin^2\theta)}_{\text{2) función en polares}}\; 
+\underbrace{r\, dr\, d\theta}_{\text{3) diferenciales}}
+$$
+Dejamos el cálculo final como un ejercicio sencillo.
+\normalsize
+
+:::
+
+---
+
+
+::: {.callout-note  icon=false}
+
+## Coordenadas cilíndricas en $\mathbb R^3$
 
 \small
 
-Recuerda de la Sesión 16 el cambio a *coordenadas polares* $(r,\theta)$ en el plano, con $x = r\cos\theta$, $y = r\sin\theta$. Para integrar necesitamos además cómo cambia el elemento de área:
-$$dxdy = r\, dr\, d\theta$$
-(un pequeño "rectángulo polar" de lados $dr$ y $r\, d\theta$ tiene área $r\, dr\, d\theta$). Si $D^*$ es la región $D$ expresada en coordenadas $(r,\theta)$:
-$$\iint_D f(x,y)\, dxdy = \iint_{D^*} f(r\cos\theta, r\sin\theta)\; r\, dr\, d\theta$$
+Al pasar a integrales triples, las **coordenadas cilíndricas** $(r,\theta,z)$ en el espacio son una extensión natural de las  coordenadas polares en $XY$. Simplemente añadimos la coordenada $z$. Las ecuaciones del cambio de variable son por tanto
+$$\scriptsize
+x = r\cos\theta, \; y = r\sin\theta, \, z=z\; \text{ con } \; dxdydz = r\, dr\, d\theta\, dz\; \text{ para el cambio de diferenciales.}
+$$ 
+Estas coordenadas cilíndricas son especialmente útiles en regiones $\Omega$ que cumplan dos condiciones:  
 
-Las **coordenadas cilíndricas** $(r,\theta,z)$ en el espacio son solo coordenadas polares en $XY$ más la $z$ de siempre: $x = r\cos\theta$, $y = r\sin\theta$, $z=z$, con $dxdydz = r\, dr\, d\theta\, dz$, es decir
-$$\iiint_\Omega f\, dxdydz = \iiint_{\Omega^*} f(r\cos\theta, r\sin\theta, z)\; r\, dr\, d\theta\, dz$$
+$(1)$ La proyección de $\Omega$ sobre el plano $XY$ es simple en polares.  
+$(2)$ El recorrido de la variable $z = f(x, y)$ sólo depende de $r$. Es decir, podemos describirlo como $g_1(r)\le z \le g_2(r)$ para dos funciones $g_1(r), g_2(r)$ que corresponden al borde inferior y superior de $\Omega$ respectivamente. 
+
+En tal caso: 
+$$
+\iiint_\Omega f(x, y, z)\, dxdydz = 
+\int_{\theta=\theta_1}^{\theta=\theta_2}
+\int_{r= r_1(\theta)}^{r= r_2(\theta)}
+\int_{z = g_1(r)}^{z = g_2(r)} 
+f(r\cos\theta, r\sin\theta, z)\; 
+r\, dr\, d\theta\, dz
+$$
+\normalsize
+
+:::
+
+---
+
+::: {.callout-note  icon=false}
+
+## Volumen del cono,  en coordenadas cilíndricas
+
+\small
+
+El volumen del cono se puede obtener con el Principio de Cavalieri. En cambio, cuando intentamos expresar su  volumen en coordenadas cartesianas obtuvimos integrales complicadas. Pero su simetría circular lo hace muy adecuado para las coordenadas cilíndricas. 
+
+Su  proyección en elplano $XY$ es el disco $D: x^2+y^2\le R^2$, que es simple (y muy sencillo) en polares: 
+$$0\le\theta\le 2\pi,\quad 0\le r\le R$$
+Además el borde inferior del cono es $z = \frac{h}{R}\sqrt{x^2+y^2} =  \frac{h}{R}r = g_1(r)$, mientras que el borde superior (la tapa del cono) es simplemente $z = h = g_2(r)$. Así
+$$\begin{aligned}
+V &= \int_{\theta = 0}^{\theta = 2\pi}\int_{r = 0}^{r = R}\int_{z = \frac{h}{R}r}^{z = h} 
+r\, dz\, dr\, d\theta = 
+\int_{\theta = 0}^{\theta = 2\pi}\int_{r = 0}^{r = R} \left(h - \frac{h}{R}r\right) r\, dr\, d\theta\\
+&= 2\pi\cdot\frac{R^2h}{6} = \dfrac{1}{3}\pi R^2 h
+\end{aligned}$$
+como ya sabíamos.
 
 \normalsize
 
@@ -478,22 +711,6 @@ No vemos aquí de dónde salen estos factores ($r$, o $\rho^2\sin\varphi$): no s
 
 ---
 
-::: {.callout-note  icon=false}
-
-## El cono, ahora en coordenadas cilíndricas
-
-\small
-
-Retomamos el cono de la primera sección. Su simetría circular lo hace perfecto para coordenadas cilíndricas: el disco $D: x^2+y^2\le R^2$ es simplemente $D^*: 0\le r\le R,\ 0\le\theta\le 2\pi$ (¡un rectángulo en $(r,\theta)$!), y la condición $\frac{h}{R}\sqrt{x^2+y^2}\le z\le h$ se convierte en $\frac{h}{R}r \le z \le h$. Así
-$$\begin{aligned}
-V &= \int_0^{2\pi}\int_0^R\int_{\frac{h}{R}r}^{h} r\, dz\, dr\, d\theta = \int_0^{2\pi}\int_0^R \left(h - \frac{h}{R}r\right) r\, dr\, d\theta\\
-&= 2\pi\cdot\frac{R^2h}{6} = \frac13\pi R^2 h
-\end{aligned}$$
-Sin raíces cuadradas: exactamente lo que habíamos prometido.
-
-\normalsize
-
-:::
 
 ::: {.callout-tip  appearance="minimal"}
 
@@ -505,63 +722,3 @@ Sin raíces cuadradas: exactamente lo que habíamos prometido.
 
 :::
 
-# Curvas paramétricas: velocidad, longitud y trabajo
-
-::: {.callout-note  icon=false}
-
-## El vector velocidad
-
-\small
-
-En la Sesión 16 definimos una curva paramétrica en el espacio $c(t) = (x(t), y(t), z(t))$, $t\in[a,b]$, y nos preguntamos cómo calcular su velocidad. Ya podemos responder: si $c(t)$ es derivable, el **vector velocidad** es, sencillamente, la derivada componente a componente
-$$c'(t) = (x'(t), y'(t), z'(t))$$
-Es un vector tangente a la curva en el punto $c(t)$, que apunta en la dirección del movimiento. Su longitud $|c'(t)| = \sqrt{x'(t)^2+y'(t)^2+z'(t)^2}$ es la **rapidez** (la celeridad, el valor absoluto de la velocidad) en el instante $t$.
-
-\normalsize
-
-:::
-
----
-
-::: {.callout-note  icon=false}
-
-## Longitud de una curva
-
-\small
-
-En un intervalo de tiempo muy pequeño $dt$, recorremos (aproximadamente, en línea recta) una distancia $|c'(t)|\, dt$: rapidez por tiempo. Sumando (¡una suma de Riemann!) estas distancias infinitesimales a lo largo de $[a,b]$ obtenemos la **longitud** de la curva:
-$$L = \int_a^b |c'(t)|\, dt$$
-
-\normalsize
-
-:::
-
----
-
-::: {.callout-note  icon=false}
-
-## Trabajo de un campo de fuerzas
-
-\small
-
-Recuerda de la Sesión 16 un **campo de fuerzas** $\vec F(x,y,z) = (F_1, F_2, F_3)$ (como el campo gravitatorio). Si una partícula recorre la curva $c(t)$, $t\in[a,b]$, el **trabajo** que realiza $\vec F$ a lo largo del recorrido es
-$$W = \int_a^b \vec F(c(t)) \cdot c'(t)\, dt$$
-El integrando $\vec F(c(t))\cdot c'(t)$ es, en cada instante, "la componente de la fuerza en la dirección del movimiento" multiplicada por la rapidez: exactamente *fuerza por desplazamiento*, como en Física elemental, pero ahora instante a instante.
-
-\normalsize
-
-:::
-
-::: {.callout-tip  appearance="minimal"}
-
-\small
-
-\textbf{\textcolor{blue}{Ejercicio 23A09.}} Sea $c(t) = (\cos t, \sin t, t)$ para $t\in[0, 2\pi]$ (una hélice). Calcula $c'(t)$, la rapidez $|c'(t)|$ y la longitud $L$ de la hélice.
-
-$\quad$
-
-\textbf{\textcolor{blue}{Ejercicio 23A10.}} Para la misma hélice del ejercicio anterior, calcula el trabajo realizado por el campo de fuerzas $\vec F(x,y,z) = (y, x, 2z)$ a lo largo de la curva.
-
-\normalsize
-
-:::

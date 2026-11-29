@@ -1,0 +1,112 @@
+---
+title: "Sesión 24. Curvas paramétricas. Longitud e integral de trabajo."
+lang: es
+format:
+  beamer:
+    theme: Madrid
+    fonttheme: default
+    fontsize: 10pt
+    toc: false          # handled manually below; pandoc's toc:true produces a stray }
+    section-titles: false   # \AtBeginSection in preamble.txt creates the section slide
+    slide-level: 2      # without this, top-level (#) headings become frames directly
+                         # instead of \section commands, so \tableofcontents has nothing
+                         # to list and \AtBeginSection never fires
+    include-in-header:
+      - preambulo_comun.tex
+      - text: |
+          \newcommand{\SesionTitulo}{Sesión 24 \\ Curvas paramétricas. Longitud e integral de trabajo.}
+  html: default
+  docx: default
+---
+
+---
+
+**Sesión 24. Curvas paramétricas. Longitud e integral de trabajo.**
+
+![](./portadasSesiones/23-ibisbilll.JPG){width="80%" fig-align="center"}
+
+---
+
+```{=latex}
+
+  \frametitle{Tabla de contenidos}
+  \tableofcontents
+
+```
+
+
+# Introducción
+
+
+::: {.callout-note  icon=false}
+
+### El papel de la integración
+
+\scriptsize
+
+En esta sesión 
+
+\normalsize
+
+:::
+
+# Curvas paramétricas: velocidad, longitud y trabajo
+
+::: {.callout-note  icon=false}
+
+## El vector velocidad
+
+\small
+
+En la Sesión 16 definimos una curva paramétrica en el espacio $c(t) = (x(t), y(t), z(t))$, $t\in[a,b]$, y nos preguntamos cómo calcular su velocidad. Ya podemos responder: si $c(t)$ es derivable, el **vector velocidad** es, sencillamente, la derivada componente a componente
+$$c'(t) = (x'(t), y'(t), z'(t))$$
+Es un vector tangente a la curva en el punto $c(t)$, que apunta en la dirección del movimiento. Su longitud $|c'(t)| = \sqrt{x'(t)^2+y'(t)^2+z'(t)^2}$ es la **rapidez** (la celeridad, el valor absoluto de la velocidad) en el instante $t$.
+
+\normalsize
+
+:::
+
+---
+
+::: {.callout-note  icon=false}
+
+## Longitud de una curva
+
+\small
+
+En un intervalo de tiempo muy pequeño $dt$, recorremos (aproximadamente, en línea recta) una distancia $|c'(t)|\, dt$: rapidez por tiempo. Sumando (¡una suma de Riemann!) estas distancias infinitesimales a lo largo de $[a,b]$ obtenemos la **longitud** de la curva:
+$$L = \int_a^b |c'(t)|\, dt$$
+
+\normalsize
+
+:::
+
+---
+
+::: {.callout-note  icon=false}
+
+## Trabajo de un campo de fuerzas
+
+\small
+
+Recuerda de la Sesión 16 un **campo de fuerzas** $\vec F(x,y,z) = (F_1, F_2, F_3)$ (como el campo gravitatorio). Si una partícula recorre la curva $c(t)$, $t\in[a,b]$, el **trabajo** que realiza $\vec F$ a lo largo del recorrido es
+$$W = \int_a^b \vec F(c(t)) \cdot c'(t)\, dt$$
+El integrando $\vec F(c(t))\cdot c'(t)$ es, en cada instante, "la componente de la fuerza en la dirección del movimiento" multiplicada por la rapidez: exactamente *fuerza por desplazamiento*, como en Física elemental, pero ahora instante a instante.
+
+\normalsize
+
+:::
+
+::: {.callout-tip  appearance="minimal"}
+
+\small
+
+\textbf{\textcolor{blue}{Ejercicio 23A09.}} Sea $c(t) = (\cos t, \sin t, t)$ para $t\in[0, 2\pi]$ (una hélice). Calcula $c'(t)$, la rapidez $|c'(t)|$ y la longitud $L$ de la hélice.
+
+$\quad$
+
+\textbf{\textcolor{blue}{Ejercicio 23A10.}} Para la misma hélice del ejercicio anterior, calcula el trabajo realizado por el campo de fuerzas $\vec F(x,y,z) = (y, x, 2z)$ a lo largo de la curva.
+
+\normalsize
+
+:::
